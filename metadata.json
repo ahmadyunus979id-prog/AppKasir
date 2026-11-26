@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Kasir POS Online Ays979",
+  "description": "Aplikasi Kasir POS INVENTORY lengkap dengan multi-role Admin \u0026 Kasir, manajemen stok, cetak struk thermal Bluetooth 58mm/80mm, share WhatsApp, dan invoice PDF, Serta absensi karyawan",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

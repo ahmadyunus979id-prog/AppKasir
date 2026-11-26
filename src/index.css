@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================
+   TEMA LIQUID GLASS (Apple / macOS-inspired Frosted Translucent UI)
+   ============================================================ */
+html.liquid-glass body {
+  background-color: #dce9f5;
+  background-image:
+    radial-gradient(at 12% 14%, rgba(56, 189, 248, 0.34) 0px, transparent 48%),
+    radial-gradient(at 86% 12%, rgba(20, 184, 166, 0.28) 0px, transparent 46%),
+    radial-gradient(at 78% 82%, rgba(129, 140, 248, 0.26) 0px, transparent 52%),
+    radial-gradient(at 18% 86%, rgba(167, 243, 208, 0.34) 0px, transparent 50%),
+    linear-gradient(145deg, #e7f1fb 0%, #dbeafe 45%, #e0f7f6 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+}
+
+html.liquid-glass .lg-shell-bg {
+  background: transparent !important;
+}
+
+html.liquid-glass .lg-glass-header {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    0 6px 28px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.liquid-glass .lg-glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(241, 247, 254, 0.54) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+  color: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    6px 0 30px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-footer {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-brand-title,
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-user-name {
+  color: #0f172a !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-muted {
+  color: #475569 !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-card {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-nav-idle {
+  color: #1e293b !important;
+}
+
+html.liquid-glass .lg-glass-sidebar .lg-sidebar-nav-idle:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #0f172a !important;
+}
+
+html.liquid-glass main .bg-white,
+html.liquid-glass .lg-glass-modal,
+html.liquid-glass .lg-login-card {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    0 10px 32px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html.liquid-glass main .bg-slate-50,
+html.liquid-glass main .bg-slate-100 {
+  background-color: rgba(248, 250, 252, 0.56) !important;
+}
+
+html.liquid-glass main input,
+html.liquid-glass main select,
+html.liquid-glass main textarea,
+html.liquid-glass .lg-glass-modal input,
+html.liquid-glass .lg-glass-modal select,
+html.liquid-glass .lg-login-card input {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body.printing-receipt > #root > div > *:not(.receipt-modal-root) {
+    display: none !important;
+  }
+  .receipt-modal-root {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .receipt-modal-card {
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+}
